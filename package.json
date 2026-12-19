@@ -5,13 +5,35 @@
   "type": "module",
   "main": "dist/craft-math.mjs",
   "exports": "./dist/craft-math.mjs",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --outfile=dist/craft-math.mjs",
     "test": "node --test test/*.test.mjs"
   },
-  "keywords": ["quilting", "knitting", "crochet", "calculator", "quilt-binding", "yarn", "gauge", "cast-on", "fabric-yardage"],
+  "keywords": [
+    "quilting",
+    "knitting",
+    "crochet",
+    "calculator",
+    "quilt-binding",
+    "yarn",
+    "gauge",
+    "cast-on",
+    "fabric-yardage"
+  ],
   "homepage": "https://chalkandgauge.com",
   "license": "MIT",
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chalk-Gauge/craft-math.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Chalk-Gauge/craft-math/issues"
+  }
 }
