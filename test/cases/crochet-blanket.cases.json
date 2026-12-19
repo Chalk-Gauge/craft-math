@@ -1,0 +1,83 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric', >= 2 'reference' cases checked against ranking calculators. Defaults: single crochet, gauge 14 stitches and 16 rows per 4 in (or 10 cm), plain stitch (multiple 1 + 0), no border, 6 in (15 cm) granny squares.",
+  "cases": [
+    {
+      "name": "throw 50x60, single crochet at the default gauge",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60 },
+      "expect": { "stitches": 175, "foundationChain": 176, "rows": 240, "actualWidth": 50, "actualLength": 60 }
+    },
+    {
+      "name": "throw in double crochet, 12 sts and 7 rows per 4 in",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "stitch": "dc", "stitchGauge": 12, "rowGauge": 7 },
+      "expect": { "turningChain": 3, "stitches": 150, "foundationChain": 153, "rows": 105 }
+    },
+    {
+      "name": "stitch multiple 6 + 2 rounds up to a whole repeat",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "multiple": 6, "extra": 2 },
+      "expect": { "repeats": 29, "stitches": 176, "foundationChain": 177, "actualBodyWidth": 50.29 }
+    },
+    {
+      "name": "2 in border is part of the 50x60 finished size",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "border": 2 },
+      "expect": { "bodyWidth": 46, "bodyLength": 56, "stitches": 161, "foundationChain": 162, "rows": 224, "borderRounds": 8, "actualWidth": 50, "actualLength": 60 }
+    },
+    {
+      "name": "granny squares: 6 in squares for a throw",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "squareSize": 6 },
+      "expect": { "squaresAcross": 8, "squaresDown": 10, "squares": 80, "squaresWidth": 48, "squaresLength": 60 }
+    },
+    {
+      "name": "lovey 12x12 in half double crochet",
+      "tags": ["edge"],
+      "input": { "width": 12, "length": 12, "stitch": "hdc", "stitchGauge": 13, "rowGauge": 10 },
+      "expect": { "stitches": 39, "foundationChain": 41, "rows": 30, "squares": 4 }
+    },
+    {
+      "name": "border too wide for the blanket",
+      "tags": ["edge"],
+      "input": { "width": 50, "length": 60, "border": 30 },
+      "expect": { "error": "The border is wider than half the blanket. Enter a narrower border." }
+    },
+    {
+      "name": "metric throw 127x152 cm, 14 sts and 16 rows per 10 cm",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "width": 127, "length": 152 },
+      "expect": { "stitches": 178, "foundationChain": 179, "rows": 244, "actualBodyWidth": 127.14, "actualBodyLength": 152.5 }
+    },
+    {
+      "name": "metric baby blanket with a 5 cm border and 15 cm squares",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "width": 76, "length": 91, "border": 5, "squareSize": 15 },
+      "expect": { "bodyWidth": 66, "bodyLength": 81, "stitches": 93, "foundationChain": 94, "rows": 130, "borderRounds": 8, "squares": 20 }
+    },
+    {
+      "name": "StitchMath: 30 in stroller blanket, dc, 14 sts per 4 in",
+      "tags": ["reference"],
+      "source": "https://stitchmath.com/calculators/crochet-blanket-size/",
+      "note": "StitchMath's own worked example: chain 105, plus 3 turning chains for dc = 108.",
+      "input": { "width": 30, "length": 40, "stitch": "dc", "stitchGauge": 14 },
+      "expect": { "stitches": 105, "foundationChain": 108 }
+    },
+    {
+      "name": "CrochetPatternGen: throw 50x60, sc, 14 sts and 15 rows per 4 in, multiple 6",
+      "tags": ["reference"],
+      "source": "https://crochetpatterngen.com/crochet-blanket-calculator/",
+      "note": "Checked 2026-12-13: their tool shows 181 (180 sts + 1 turning ch) and 225 rows.",
+      "input": { "width": 50, "length": 60, "stitch": "sc", "stitchGauge": 14, "rowGauge": 15, "multiple": 6 },
+      "expect": { "stitches": 180, "foundationChain": 181, "rows": 225 }
+    },
+    {
+      "name": "CrochetPatternGen: throw 50x60, dc, 12 sts and 7 rows per 4 in",
+      "tags": ["reference"],
+      "source": "https://crochetpatterngen.com/crochet-blanket-calculator/",
+      "note": "Checked 2026-12-13: their tool shows 153 (150 sts + 3 turning ch) and 105 rows.",
+      "input": { "width": 50, "length": 60, "stitch": "dc", "stitchGauge": 12, "rowGauge": 7 },
+      "expect": { "stitches": 150, "foundationChain": 153, "rows": 105 }
+    }
+  ]
+}

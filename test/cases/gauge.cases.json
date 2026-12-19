@@ -1,0 +1,76 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric', >= 2 'reference' cases checked against ranking calculators. Defaults: swatch 21 sts over 4 in and 30 rows over 4 in; pattern 22 sts and 30 rows per 4 in; pattern counts 110 stitches and 120 rows. Within 0.5 stitch per span counts as on gauge.",
+  "cases": [
+    {
+      "name": "default: 21 sts per 4 in against a 22-stitch pattern",
+      "tags": ["formula"],
+      "input": {},
+      "expect": { "stitchGauge": 21, "stitchesPerUnit": 5.25, "needle": "smaller", "patternWidth": 20, "yourStitches": 105, "yourRows": 120, "asWrittenWidth": 20.95, "widthChange": 4.8 }
+    },
+    {
+      "name": "swatch counted over a non-4 in width",
+      "tags": ["formula"],
+      "input": { "swatchStitches": 27, "swatchWidth": 6, "swatchRows": 40, "swatchHeight": 5 },
+      "expect": { "stitchGauge": 18, "rowGauge": 32, "stitchesPerUnit": 4.5, "rowsPerUnit": 8 }
+    },
+    {
+      "name": "tighter than the pattern: a larger needle",
+      "tags": ["formula"],
+      "input": { "swatchStitches": 24, "patternStitchGauge": 22, "patternStitches": 99 },
+      "expect": { "needle": "larger", "stitchDifference": 2, "patternWidth": 18, "yourStitches": 108, "widthChange": -8.3 }
+    },
+    {
+      "name": "rows: pattern 96 rows at 32 per 4 in, you get 28",
+      "tags": ["formula"],
+      "input": { "swatchRows": 28, "patternRowGauge": 32, "patternRows": 96 },
+      "expect": { "patternLength": 12, "yourRows": 84, "asWrittenLength": 13.71 }
+    },
+    {
+      "name": "half a stitch off is still on gauge",
+      "tags": ["edge"],
+      "input": { "swatchStitches": 22.5, "patternStitchGauge": 22 },
+      "expect": { "needle": "on-gauge", "stitchDifference": 0.5 }
+    },
+    {
+      "name": "no stitches counted",
+      "tags": ["edge"],
+      "input": { "swatchStitches": 0 },
+      "expect": { "error": "Enter a number of stitches counted greater than 0." }
+    },
+    {
+      "name": "metric: 24 sts and 32 rows per 10 cm against a 22/30 pattern",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "swatchStitches": 24, "swatchRows": 32, "patternStitches": 88, "patternRows": 90 },
+      "expect": { "stitchGauge": 24, "patternWidth": 40, "yourStitches": 96, "patternLength": 30, "yourRows": 96, "needle": "larger" }
+    },
+    {
+      "name": "metric swatch measured over 12 cm",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "swatchStitches": 30, "swatchWidth": 12 },
+      "expect": { "stitchGauge": 25, "stitchesPerUnit": 2.5 }
+    },
+    {
+      "name": "Yarn Country: 19 sts over 4 1/4 in and 26 rows over 3 1/2 in",
+      "tags": ["reference"],
+      "source": "https://www.yarncountry.com/tools/gauge",
+      "note": "Checked 2026-12-17: '4.47 stitches per inch (17.88 per 4\") and 7.43 rows per inch (29.71 per 4\")'; against a 20-stitch pattern it says go down needle sizes.",
+      "input": { "swatchStitches": 19, "swatchWidth": "4 1/4", "swatchRows": 26, "swatchHeight": "3 1/2", "patternStitchGauge": 20 },
+      "expect": { "stitchesPerUnit": 4.47, "stitchGauge": 17.88, "rowsPerUnit": 7.43, "rowGauge": 29.71, "needle": "smaller" }
+    },
+    {
+      "name": "Yarn Country: the same swatch against a 16-stitch pattern means a larger needle",
+      "tags": ["reference"],
+      "source": "https://www.yarncountry.com/tools/gauge",
+      "input": { "swatchStitches": 19, "swatchWidth": "4 1/4", "patternStitchGauge": 16 },
+      "expect": { "needle": "larger" }
+    },
+    {
+      "name": "KnitStudio: pattern 100 sts at 22 per 10 cm, your gauge 20 per 10 cm gives 91 sts",
+      "tags": ["reference"],
+      "source": "https://www.knytstudio.com/tools/gauge-calculator",
+      "note": "Their worked example: 100 / 22 x 10 = 45.5 cm wide; cast on 91 stitches and knit 112 rows for 40 cm at 28 rows per 10 cm.",
+      "input": { "unit": "cm", "swatchStitches": 20, "swatchRows": 28, "patternStitchGauge": 22, "patternRowGauge": 30, "patternStitches": 100, "patternRows": 120 },
+      "expect": { "patternWidth": 45.45, "yourStitches": 91, "patternLength": 40, "yourRows": 112 }
+    }
+  ]
+}

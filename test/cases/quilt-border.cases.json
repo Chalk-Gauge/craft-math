@@ -1,0 +1,257 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric', >= 2 'reference' cases checked against ranking calculators. Defaults: 1/4 in seam allowance, 40 in usable width of fabric, squared corners.",
+  "cases": [
+    {
+      "name": "throw top 60x80, one 2 1/2 in border",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": [
+          2.5
+        ]
+      },
+      "expect": {
+        "cutWidth_1": 3,
+        "sideStrip_1": 80,
+        "endStrip_1": 65,
+        "totalLength_1": 290,
+        "strips_1": 8,
+        "fabricLength_1": 24,
+        "buyYards_1": 0.75,
+        "buyLabel_1": "3/4 yd",
+        "lengthwiseYards_1": 2.25,
+        "finalWidth": 65,
+        "finalLength": 85
+      }
+    },
+    {
+      "name": "two borders: 1 1/2 in inner, 5 in outer",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": [
+          1.5,
+          5
+        ]
+      },
+      "expect": {
+        "endStrip_1": 63,
+        "strips_1": 8,
+        "buyYards_1": 0.5,
+        "sideStrip_2": 83,
+        "endStrip_2": 73,
+        "totalLength_2": 312,
+        "strips_2": 8,
+        "buyYards_2": 1.25,
+        "totalStrips": 16,
+        "finalWidth": 73,
+        "finalLength": 93
+      }
+    },
+    {
+      "name": "mitered corners, 50x60 top, 4 in border",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 50,
+        "length": 60,
+        "borders": [
+          4
+        ],
+        "corners": "mitered"
+      },
+      "expect": {
+        "cutWidth_1": 4.5,
+        "sideStrip_1": 69,
+        "endStrip_1": 59,
+        "totalLength_1": 256,
+        "strips_1": 7,
+        "buyLabel_1": "7/8 yd",
+        "finalWidth": 58,
+        "finalLength": 68
+      }
+    },
+    {
+      "name": "metric 150x200 cm top, 10 cm border",
+      "tags": [
+        "metric"
+      ],
+      "input": {
+        "width": 150,
+        "length": 200,
+        "borders": [
+          10
+        ],
+        "unit": "cm"
+      },
+      "expect": {
+        "cutWidth_1": 11.5,
+        "totalLength_1": 740,
+        "strips_1": 8,
+        "fabricLength_1": 92,
+        "buyMeters_1": 1,
+        "finalWidth": 170,
+        "finalLength": 220
+      }
+    },
+    {
+      "name": "strips exactly fill the fabric width",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": 50,
+        "length": 40,
+        "borders": [
+          5
+        ]
+      },
+      "expect": {
+        "totalLength_1": 200,
+        "strips_1": 5
+      }
+    },
+    {
+      "name": "fractions typed as text",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": "60 1/2",
+        "length": "80",
+        "borders": "2 1/2"
+      },
+      "expect": {
+        "endStrip_1": 65.5,
+        "totalLength_1": 291,
+        "strips_1": 8
+      }
+    },
+    {
+      "name": "zero width is rejected",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": 0,
+        "length": 80,
+        "borders": [
+          2.5
+        ]
+      },
+      "expect": {
+        "error": "Enter a quilt top width greater than 0."
+      }
+    },
+    {
+      "name": "no border is rejected",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": ""
+      },
+      "expect": {
+        "error": "Add at least one border."
+      }
+    },
+    {
+      "name": "reference: QuiltKeeper, 60x80 top, 3 in cut strips, 42 in WOF",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://quiltkeeperstudio.com/calculators/border",
+      "note": "Checked 2026-12-13. QuiltKeeper takes the cut width (3 in = 2 1/2 in finished + 2 x 1/4 in) and shows 7 strips, 5/8 yd, finished 65 x 85 in.",
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": [
+          2.5
+        ],
+        "usableWidth": 42
+      },
+      "expect": {
+        "strips_1": 7,
+        "buyLabel_1": "5/8 yd",
+        "finalWidth": 65,
+        "finalLength": 85
+      }
+    },
+    {
+      "name": "reference: QuiltKeeper, 50x60 top, 4 1/2 in cut strips",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://quiltkeeperstudio.com/calculators/border",
+      "note": "Checked 2026-12-13 with 40 in WOF: 6 strips, 3/4 yd, finished 58 x 68 in.",
+      "input": {
+        "width": 50,
+        "length": 60,
+        "borders": [
+          4
+        ],
+        "usableWidth": 40
+      },
+      "expect": {
+        "strips_1": 6,
+        "buyLabel_1": "3/4 yd",
+        "finalWidth": 58,
+        "finalLength": 68
+      }
+    },
+    {
+      "name": "reference: Quality Sewing, 60x80 top, 2 1/2 in border",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://www.qualitysewing.com/pages/border-calculator",
+      "note": "Checked 2026-12-13 (its tool figures from 40 in of usable width): 3 in cut, 8 strips, 0.75 yd, final 65 x 85 in.",
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": [
+          2.5
+        ]
+      },
+      "expect": {
+        "cutWidth_1": 3,
+        "strips_1": 8,
+        "buyYards_1": 0.75,
+        "finalWidth": 65,
+        "finalLength": 85
+      }
+    },
+    {
+      "name": "reference: Quality Sewing, two borders 1 1/2 + 5 in",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://www.qualitysewing.com/pages/border-calculator",
+      "note": "Checked 2026-12-13: final 73 x 93 in and border 1 (2 in cut, 8 strips, 0.5 yd) match. Border 2 differs on purpose: Quality Sewing pieces each side separately (10 strips, 1 5/8 yd); this calculator joins strips end to end first (8 strips, 1 1/4 yd), like QuiltKeeper.",
+      "input": {
+        "width": 60,
+        "length": 80,
+        "borders": [
+          1.5,
+          5
+        ]
+      },
+      "expect": {
+        "finalWidth": 73,
+        "finalLength": 93,
+        "cutWidth_1": 2,
+        "strips_1": 8,
+        "buyYards_1": 0.5
+      }
+    }
+  ]
+}

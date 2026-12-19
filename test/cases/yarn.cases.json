@@ -1,0 +1,85 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric', >= 2 'reference' cases. Defaults: no-swatch estimate in worsted, knitted, 10% extra, 220 yd per 100 g skein (200 m per 100 g in cm); swatch 6 × 6 in (15 × 15 cm) weighing 12 g. Ranking calculators disagree badly with each other (Yarnzy's tool gives 1,200 yd for a worsted throw while its own FAQ says 2,000-3,000; Crochify gives 162 yd for a 30 × 36 in worsted blanket), so the reference cases check against published yardage data instead.",
+  "cases": [
+    {
+      "name": "throw 50x60, knitted worsted, no extra",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "yarnWeight": "worsted", "extra": 0 },
+      "expect": { "area": 3000, "baseLength": 2568, "totalLength": 2568, "skeins": 12 }
+    },
+    {
+      "name": "throw 50x60, crocheted worsted, 10% extra",
+      "tags": ["formula"],
+      "input": { "width": 50, "length": 60, "yarnWeight": "worsted", "technique": "crochet" },
+      "expect": { "baseLength": 3338, "totalLength": 3672, "totalGrams": 1669, "skeins": 17 }
+    },
+    {
+      "name": "swatch method: 6x6 in swatch weighing 12 g, throw 50x60",
+      "tags": ["formula"],
+      "input": { "method": "swatch", "width": 50, "length": 60 },
+      "expect": { "baseGrams": 1000, "baseLength": 2200, "totalLength": 2420, "totalGrams": 1100, "skeins": 11 }
+    },
+    {
+      "name": "swatch method with a 5 3/4 x 5 1/4 in swatch weighing 10 g",
+      "tags": ["formula"],
+      "input": { "method": "swatch", "width": 50, "length": 60, "swatchWidth": "5 3/4", "swatchLength": "5 1/4", "swatchGrams": 10, "extra": 0 },
+      "expect": { "baseGrams": 994, "skeins": 10 }
+    },
+    {
+      "name": "bulky knitted blanket 40x50 with 15% extra and 87 yd skeins",
+      "tags": ["formula"],
+      "input": { "width": 40, "length": 50, "yarnWeight": "bulky", "extra": 15, "skeinLength": 87, "skeinGrams": 100 },
+      "expect": { "baseLength": 950, "totalLength": 1093, "skeins": 13 }
+    },
+    {
+      "name": "extra above 100 percent is rejected",
+      "tags": ["edge"],
+      "input": { "width": 50, "length": 60, "extra": 150 },
+      "expect": { "error": "Enter extra yarn between 0 and 100 percent." }
+    },
+    {
+      "name": "swatch with no weight",
+      "tags": ["edge"],
+      "input": { "method": "swatch", "width": 50, "length": 60, "swatchGrams": 0 },
+      "expect": { "error": "Enter a swatch weight in grams greater than 0." }
+    },
+    {
+      "name": "metric throw 127x152 cm, knitted worsted",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "width": 127, "length": 152, "yarnWeight": "worsted" },
+      "expect": { "lengthUnit": "m", "baseLength": 2342, "totalLength": 2576, "skeins": 13 }
+    },
+    {
+      "name": "metric swatch 15x15 cm weighing 12 g, 200 m per 100 g",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "method": "swatch", "width": 127, "length": 152 },
+      "expect": { "baseGrams": 1030, "totalLength": 2266, "skeins": 12 }
+    },
+    {
+      "name": "NobleKnits: crib 36x52 in at 5 sts per inch (worsted) = 1600 yds",
+      "tags": ["reference"],
+      "source": "https://static1.squarespace.com/static/543bf675e4b08a84cfe5ef60/t/56305d01e4b09c44ac922072/1446010113267/BabyBlanketKnittingGuide-2.pdf",
+      "note": "Published knitted yardage, no extra.",
+      "tolerance": 10,
+      "input": { "width": 36, "length": 52, "yarnWeight": "worsted", "extra": 0 },
+      "expect": { "baseLength": 1600 }
+    },
+    {
+      "name": "NobleKnits: stroller 30x30 in at 6 sts per inch (DK) = 1090 yds",
+      "tags": ["reference"],
+      "source": "https://static1.squarespace.com/static/543bf675e4b08a84cfe5ef60/t/56305d01e4b09c44ac922072/1446010113267/BabyBlanketKnittingGuide-2.pdf",
+      "tolerance": 10,
+      "input": { "width": 30, "length": 30, "yarnWeight": "dk", "extra": 0 },
+      "expect": { "baseLength": 1090 }
+    },
+    {
+      "name": "Yarnzy FAQ: a 50x60 in throw needs about 2,000-3,000 yd of worsted",
+      "tags": ["reference"],
+      "source": "https://yarnzy.app/tools/yarn-calculator",
+      "note": "Checked 2026-12-13 against the FAQ range on the calculator page (midpoint 2,500 ± 500).",
+      "tolerance": 500,
+      "input": { "width": 50, "length": 60, "yarnWeight": "worsted", "extra": 0 },
+      "expect": { "baseLength": 2500 }
+    }
+  ]
+}

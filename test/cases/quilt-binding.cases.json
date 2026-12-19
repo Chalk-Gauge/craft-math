@@ -1,0 +1,212 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric' (tool supports cm), >= 2 'reference' cases spot-checked against ranking calculators (put the calculator URL in 'source').",
+  "cases": [
+    {
+      "name": "throw 60x80 with defaults",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 60,
+        "length": 80
+      },
+      "expect": {
+        "perimeter": 280,
+        "bindingLength": 290,
+        "strips": 8,
+        "fabricLength": 20,
+        "buyYards": 0.625,
+        "buyLabel": "5/8 yd"
+      }
+    },
+    {
+      "name": "queen 90x108",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 90,
+        "length": 108
+      },
+      "expect": {
+        "bindingLength": 406,
+        "strips": 11,
+        "fabricLength": 27.5,
+        "buyYards": 0.875
+      }
+    },
+    {
+      "name": "baby 36x52",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 36,
+        "length": 52
+      },
+      "expect": {
+        "strips": 5,
+        "fabricLength": 12.5,
+        "buyYards": 0.375
+      }
+    },
+    {
+      "name": "king 108x108, 2.25 in strips",
+      "tags": [
+        "formula"
+      ],
+      "input": {
+        "width": 108,
+        "length": 108,
+        "stripWidth": 2.25
+      },
+      "expect": {
+        "bindingLength": 442,
+        "strips": 12,
+        "fabricLength": 27,
+        "buyYards": 0.75
+      }
+    },
+    {
+      "name": "exactly fills strips (no extra strip at the boundary)",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": 50,
+        "length": 50,
+        "extra": 0
+      },
+      "expect": {
+        "bindingLength": 200,
+        "strips": 5
+      }
+    },
+    {
+      "name": "metric 150x200 cm",
+      "tags": [
+        "metric"
+      ],
+      "input": {
+        "width": 150,
+        "length": 200,
+        "unit": "cm"
+      },
+      "expect": {
+        "bindingLength": 725,
+        "strips": 8,
+        "fabricLength": 52,
+        "buyMeters": 0.6
+      }
+    },
+    {
+      "name": "zero width is rejected",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": 0,
+        "length": 80
+      },
+      "expect": {
+        "error": "Enter a quilt width greater than 0."
+      }
+    },
+    {
+      "name": "fraction input 2 1/2 written as 2.5",
+      "tags": [
+        "edge"
+      ],
+      "input": {
+        "width": "60.5",
+        "length": "72.25"
+      },
+      "expect": {
+        "perimeter": 265.5,
+        "strips": 7
+      }
+    },
+    {
+      "name": "reference: DuckaDilly, queen 90x108",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://www.duckadilly.com/pages/binding-calculator",
+      "note": "Checked 2026-12-13 with the same inputs (usable WOF 40 in, extra 10 in). DuckaDilly shows 406 in, 11 strips, actual 0.76 yd (it rounds its recommendation to 1/4 yd: 1.00 yd).",
+      "input": {
+        "width": 90,
+        "length": 108,
+        "stripWidth": 2.5,
+        "usableWidth": 40,
+        "extra": 10
+      },
+      "expect": {
+        "bindingLength": 406,
+        "strips": 11,
+        "yards": 0.76
+      }
+    },
+    {
+      "name": "reference: DuckaDilly, king 108x108 with 2.25 in strips",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://www.duckadilly.com/pages/binding-calculator",
+      "note": "Checked 2026-12-13 with the same inputs (usable WOF 40 in, extra 10 in). DuckaDilly shows 442 in, 12 strips, actual 0.75 yd.",
+      "input": {
+        "width": 108,
+        "length": 108,
+        "stripWidth": 2.25,
+        "usableWidth": 40,
+        "extra": 10
+      },
+      "expect": {
+        "bindingLength": 442,
+        "strips": 12,
+        "yards": 0.75
+      }
+    },
+    {
+      "name": "reference: QuiltKeeper, queen 90x108",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://quiltkeeperstudio.com/calculators/binding",
+      "note": "Checked 2026-12-13 with the same inputs (usable WOF 40 in, extra 10 in). QuiltKeeper shows perimeter 396 in, 406 in, 11 strips, buy 7/8 yd.",
+      "input": {
+        "width": 90,
+        "length": 108,
+        "stripWidth": 2.5,
+        "usableWidth": 40,
+        "extra": 10
+      },
+      "expect": {
+        "perimeter": 396,
+        "bindingLength": 406,
+        "strips": 11,
+        "buyLabel": "7/8 yd"
+      }
+    },
+    {
+      "name": "reference: QuiltKeeper, crib 36x52",
+      "tags": [
+        "reference"
+      ],
+      "source": "https://quiltkeeperstudio.com/calculators/binding",
+      "note": "Checked 2026-12-13 with the same inputs (usable WOF 40 in, extra 10 in). QuiltKeeper shows perimeter 176 in, 186 in, 5 strips, buy 3/8 yd.",
+      "input": {
+        "width": 36,
+        "length": 52,
+        "stripWidth": 2.5,
+        "usableWidth": 40,
+        "extra": 10
+      },
+      "expect": {
+        "perimeter": 176,
+        "bindingLength": 186,
+        "strips": 5,
+        "buyLabel": "3/8 yd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "craft-math",
+  "version": "1.0.0",
+  "description": "Quilting, knitting and crochet calculators (binding, borders, quilt size, fabric yardage, blanket size, yarn, cast-on, gauge) as pure functions. The same code that runs on chalkandgauge.com.",
+  "type": "module",
+  "main": "dist/craft-math.mjs",
+  "exports": "./dist/craft-math.mjs",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --outfile=dist/craft-math.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["quilting", "knitting", "crochet", "calculator", "quilt-binding", "yarn", "gauge", "cast-on", "fabric-yardage"],
+  "homepage": "https://chalkandgauge.com",
+  "license": "MIT",
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

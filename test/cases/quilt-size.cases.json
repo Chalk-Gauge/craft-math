@@ -1,0 +1,82 @@
+{
+  "$note": "Gate 3: >= 5 cases, >= 1 'edge', >= 1 'metric', >= 2 'reference' cases checked against ranking calculators. Defaults: 12 in drop on the sides and foot, 10 in pillow tuck, 12 in blocks, no sashing, 6 in border (30 cm / 25 cm / 30 cm / 0 / 15 cm in metric). Mattresses: crib 28x52, twin 38x75, twin XL 38x80, full 54x75, queen 60x80, king 76x80, Cal king 72x84 in.",
+  "cases": [
+    {
+      "name": "queen bed with the default drop and pillow tuck",
+      "tags": ["formula"],
+      "input": { "bed": "queen" },
+      "expect": { "targetWidth": 84, "targetLength": 102, "across": 6, "down": 8, "blocks": 48, "actualWidth": 84, "actualLength": 108, "sideDrop": 12, "footDrop": 18 }
+    },
+    {
+      "name": "twin bed without a pillow tuck",
+      "tags": ["formula"],
+      "input": { "bed": "twin", "pillowTuck": 0 },
+      "expect": { "targetWidth": 62, "targetLength": 87, "blocks": 24, "actualWidth": 60, "actualLength": 84, "sideDrop": 11, "footDrop": 9 }
+    },
+    {
+      "name": "king with a 15 in drop",
+      "tags": ["formula"],
+      "input": { "bed": "king", "drop": 15 },
+      "expect": { "targetWidth": 106, "targetLength": 105, "blocks": 64, "actualWidth": 108, "actualLength": 108 }
+    },
+    {
+      "name": "custom 60x70 with 9 in blocks, 1 1/2 in sashing and a 3 in border",
+      "tags": ["formula"],
+      "input": { "width": 60, "length": 70, "blockSize": 9, "sashing": "1 1/2", "border": 3 },
+      "expect": { "across": 5, "down": 6, "blocks": 30, "sashingPieces": 49, "cornerstones": 20, "actualWidth": 57, "actualLength": 67.5 }
+    },
+    {
+      "name": "crib quilt with 6 in blocks and a 2 in border",
+      "tags": ["formula"],
+      "input": { "width": 36, "length": 52, "blockSize": 6, "border": 2 },
+      "expect": { "across": 5, "down": 8, "blocks": 40, "actualWidth": 34, "actualLength": 52 }
+    },
+    {
+      "name": "border and block wider than the quilt",
+      "tags": ["edge"],
+      "input": { "width": 20, "length": 20, "blockSize": 12, "border": 6 },
+      "expect": { "error": "The borders and one block are wider than the quilt. Use a smaller border or block." }
+    },
+    {
+      "name": "a tiny quilt still gets one block",
+      "tags": ["edge"],
+      "input": { "width": 14, "length": 14, "blockSize": 12, "border": 1 },
+      "expect": { "across": 1, "down": 1, "actualWidth": 14 }
+    },
+    {
+      "name": "metric queen bed: 30 cm drop, 25 cm tuck, 30 cm blocks, 15 cm border",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "bed": "queen" },
+      "expect": { "targetWidth": 212.4, "targetLength": 258.2, "blocks": 48, "actualWidth": 210, "actualLength": 270, "sideDrop": 28.8 }
+    },
+    {
+      "name": "metric custom 150x200 cm with 25 cm blocks and no border",
+      "tags": ["metric"],
+      "input": { "unit": "cm", "width": 150, "length": 200, "blockSize": 25, "border": 0 },
+      "expect": { "across": 6, "down": 8, "blocks": 48, "actualWidth": 150, "actualLength": 200 }
+    },
+    {
+      "name": "SewBecca: 6 x 8 blocks of 10 in, 2 in sashing, one 4 in border = 78 x 102 in",
+      "tags": ["reference"],
+      "source": "https://sewbecca.com/quilt-size-calc",
+      "note": "Checked 2026-12-14: 'a total of 48 blocks ... 78 inches by 102 inches'. SewBecca puts sashing between blocks only, like this calculator.",
+      "input": { "width": 78, "length": 102, "blockSize": 10, "sashing": 2, "border": 4 },
+      "expect": { "across": 6, "down": 8, "blocks": 48, "actualWidth": 78, "actualLength": 102 }
+    },
+    {
+      "name": "Maine Quilt Company: 12 in blocks for 80 x 90 in, no sashing or border",
+      "tags": ["reference"],
+      "source": "https://mainequiltcompany.com/quiltcalculator/",
+      "note": "Checked 2026-12-14: 6.7 and 7.5 blocks round to 7 x 8 = 56, 84 x 96 in. (With sashing, Maine also puts sashing around the outside, so those totals differ by one sashing width.)",
+      "input": { "width": 80, "length": 90, "blockSize": 12, "border": 0 },
+      "expect": { "across": 7, "down": 8, "blocks": 56, "actualWidth": 84, "actualLength": 96 }
+    },
+    {
+      "name": "Maine Quilt Company: 9 in blocks for 60 x 70 in with a 3 in border, no sashing",
+      "tags": ["reference"],
+      "source": "https://mainequiltcompany.com/quiltcalculator/",
+      "input": { "width": 60, "length": 70, "blockSize": 9, "border": 3 },
+      "expect": { "across": 6, "down": 7, "blocks": 42, "actualWidth": 60, "actualLength": 69 }
+    }
+  ]
+}
